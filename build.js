@@ -85,7 +85,6 @@ fs.writeFileSync(path.join(distDir, 'dev.html'), devHtml);
 fs.writeFileSync(path.join(distDir, '.nojekyll'), '');
 
 const manifest = JSON.stringify({
-  id: './',
   name: '雪迹 Cold Smoke',
   short_name: 'Cold Smoke',
   description: 'An endless, chill downhill ski game. Every picture and sound is made by code.',
