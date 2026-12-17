@@ -1,3 +1,5 @@
+> Forked from the original project [huiskylabs/cold-smoke](https://github.com/huiskylabs/cold-smoke) and adapted as a PWA (Web App Manifest, offline Service Worker, generated icons, and GitHub Pages deployment).
+
 <div align="center">
 
 # 雪迹 · Cold Smoke
@@ -6,7 +8,7 @@
 
 **一个人，一座山，一直往下滑。整个游戏是一个 HTML 文件，画面和声音全部由代码生成。**
 
-[**▶ Play in your browser / 在线试玩**](https://huisky.xyz/cold-smoke/play) · [English](#english) · [中文](#中文)
+[**▶ Play in your browser / 在线试玩**](https://ahaku.github.io/cold-smoke/) · [English](#english) · [中文](#中文)
 
 ![Cold Smoke gameplay](docs/media/hero.gif)
 

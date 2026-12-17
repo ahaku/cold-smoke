@@ -479,9 +479,19 @@ App.redraw = () => {
   try { Render.computeGlobals(App.t, 1 / 60, App.state); for (const f of App.onTick) f(0, true); Render.render(); } catch (e) { }
 };
 addEventListener('resize', () => App.redraw());
+let pwaSkip = false;
+/*native{*/pwaSkip = !!(self.COLD_SMOKE && self.COLD_SMOKE.nativeWindow);
+/*}native*/
+/*web{*/
+function registerPWA() {
+  if (pwaSkip || typeof navigator === 'undefined' || !('serviceWorker' in navigator)) return;
+  if ((typeof isSecureContext !== 'undefined' && !isSecureContext) || location.protocol === 'file:') return;
+  navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).catch(() => { });
+}
+/*}web*/
 if (Par.W) { }          // (a background thread of the start-up: it only answers jobs, 00d_par.js)
 else if (QS.has('manual') && !QS.has('ui')) document.getElementById('app').classList.add('bare');
 else {
   UI.init();
-  boot(UI.stage).then(() => { UI.ready(); lastT = performance.now(); requestAnimationFrame(loop); if (QS.has('autostart') || (self.COLD_SMOKE && self.COLD_SMOKE.autostart)) UI.go(); }).catch(e => { if (!retryOnWebGL2(e)) reportError(e); });
+  boot(UI.stage).then(() => { UI.ready(); /*web{*/registerPWA();/*}web*/ lastT = performance.now(); requestAnimationFrame(loop); if (QS.has('autostart') || (self.COLD_SMOKE && self.COLD_SMOKE.autostart)) UI.go(); }).catch(e => { if (!retryOnWebGL2(e)) reportError(e); });
 }
